@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Ai } from "@/components/sections/ai";
+import { Coins } from "@/components/sections/coins";
 import { Enroll } from "@/components/sections/enroll";
 import { Faq } from "@/components/sections/faq";
 import { Game } from "@/components/sections/game";
@@ -13,6 +14,7 @@ import { Why } from "@/components/sections/why";
 import { StickyCta } from "@/components/sticky-cta";
 import { JsonLd } from "@/components/ui/json-ld";
 import { site } from "@/config/site";
+import { coinFaq } from "@/content/coins";
 import { home } from "@/content/home";
 import { trackList } from "@/content/tracks";
 import { courseJsonLd, organizationJsonLd, pageMetadata } from "@/lib/seo";
@@ -24,6 +26,7 @@ function faqItems() {
   const place = site.address ? `${site.area}. ${where.known}: ${site.address}.` : `${site.area}. ${where.unknown}`;
   return [
     ...items.map((item, i) => (i === 3 && !site.showAges ? { ...item, a: noAgesGroup } : item)),
+    ...coinFaq,
     { q: where.q, a: place },
   ];
 }
@@ -42,6 +45,7 @@ export default function HomePage() {
       <Journey />
       <Projects />
       <Why />
+      <Coins />
       <Teacher />
       <Price />
       <Faq title={home.faq.title} items={faqItems()} tone={site.showPrice ? "navy" : "cream"} curve="tilt" />

@@ -13,6 +13,7 @@ import { trackList, tracks, type TrackId } from "@/content/tracks";
 import { ui } from "@/content/ui";
 import { courseJsonLd } from "@/lib/seo";
 import { formatSum } from "@/lib/tracks";
+import { CoinNote } from "./coin-note";
 import { Enroll } from "./enroll";
 import { Faq } from "./faq";
 import { ProEditor } from "./pro-editor";
@@ -103,6 +104,7 @@ export function TrackPage({ id }: { id: TrackId }) {
               </li>
             ))}
           </ol>
+          <CoinNote id={id} />
         </div>
       </Section>
 

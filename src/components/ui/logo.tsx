@@ -1,15 +1,22 @@
 import { cn } from "cn";
 
+/** Logodagi "K" belgisi, 100×100 maydon uchun */
+export function LogoGlyph({ transform = "translate(-3 -1)" }: { transform?: string }) {
+  return (
+    <g transform={transform} fill="#2D3250" stroke="#2D3250">
+      <circle cx="36" cy="24" r="9" stroke="none" />
+      <rect x="28" y="38" width="16" height="46" rx="8" stroke="none" />
+      <line x1="44" y1="58" x2="70" y2="31" strokeWidth="16" strokeLinecap="round" />
+      <line x1="48" y1="62" x2="71" y2="80" strokeWidth="16" strokeLinecap="round" />
+    </g>
+  );
+}
+
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
       <rect width="100" height="100" rx="26" fill="#FFC233" />
-      <g transform="translate(-3 -1)" fill="#2D3250" stroke="#2D3250">
-        <circle cx="36" cy="24" r="9" stroke="none" />
-        <rect x="28" y="38" width="16" height="46" rx="8" stroke="none" />
-        <line x1="44" y1="58" x2="70" y2="31" strokeWidth="16" strokeLinecap="round" />
-        <line x1="48" y1="62" x2="71" y2="80" strokeWidth="16" strokeLinecap="round" />
-      </g>
+      <LogoGlyph />
     </svg>
   );
 }
