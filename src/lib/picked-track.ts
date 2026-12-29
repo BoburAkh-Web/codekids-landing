@@ -1,17 +1,18 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import type { TrackId } from "@/content/tracks";
 
-/** "Yo‘nalishlar" bo‘limida tanlangan yosh formaga ham o‘tadi. */
-let current: number | null = null;
+/** "Yo‘nalishlar" bo‘limida tanlangan yo‘nalish formaga ham o‘tadi. */
+let current: TrackId | null = null;
 const listeners = new Set<() => void>();
 
-export function setChildAge(age: number) {
-  current = age;
+export function setPickedTrack(track: TrackId) {
+  current = track;
   listeners.forEach((l) => l());
 }
 
-export function useChildAge(): number | null {
+export function usePickedTrack(): TrackId | null {
   return useSyncExternalStore(
     (l) => {
       listeners.add(l);

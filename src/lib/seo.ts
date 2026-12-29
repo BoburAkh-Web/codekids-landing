@@ -48,7 +48,6 @@ export function courseJsonLd(track: Track) {
     inLanguage: "uz",
     timeRequired: `P${track.months.length}M`,
     provider: { "@type": "EducationalOrganization", "@id": orgId, name: site.name, url: site.url },
-    ...(site.showAges && { typicalAgeRange: `${track.ages[0]}-${track.ages[1]}` }),
     ...(site.showPrice && {
       offers: { "@type": "Offer", category: "Subscription", price: site.priceMonthly, priceCurrency: "UZS" },
     }),

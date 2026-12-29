@@ -39,7 +39,7 @@ export function TrackPage({ id }: { id: TrackId }) {
   // Pro sahifasi to‘qroq va bosiqroq: fonlar tartibi teskari, raqamlar mono shriftda.
   const pro = id === "pro";
   const facts = [
-    site.showAges && `${track.ages[0]}–${track.ages[1]} ${ui.years}`,
+    site.showAges && track.audience,
     `${track.months.length} ${ui.months}`,
     site.showPrice && `${formatSum(site.priceMonthly)} ${home.price.currency} ${home.price.per}`,
   ].filter((f): f is string => Boolean(f));

@@ -26,13 +26,12 @@ export function Teacher() {
         </div>
         <dl className="mt-12 flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap sm:justify-center lg:flex-nowrap lg:gap-0">
           <div className="flex size-64 flex-col-reverse items-center justify-center rounded-full bg-navy-soft p-6 text-center lg:size-80">
-            <dt className={label}>{t.years.label}</dt>
+            <dt className={label}>{t.coding.label}</dt>
             <dd className="font-display leading-none font-semibold">
-              <span className="block text-xl">{t.years.before}</span>
               <span className="text-7xl lg:text-8xl">
-                <CountUp value={t.years.value} />
+                <CountUp value={t.coding.value} />
               </span>{" "}
-              <span className="text-3xl">{t.years.after}</span>
+              <span className="text-3xl">{t.coding.after}</span>
             </dd>
           </div>
           <div className="z-10 flex size-80 flex-col-reverse items-center justify-center rounded-full bg-yellow p-6 text-center text-navy lg:-mx-6 lg:size-[27rem]">
@@ -43,9 +42,12 @@ export function Teacher() {
             </dd>
           </div>
           <div className="flex size-64 flex-col-reverse items-center justify-center rounded-full bg-cream p-6 text-center text-navy lg:size-80">
-            <dt className={label}>{t.ages.label}</dt>
-            <dd className="font-display text-7xl leading-none font-semibold lg:text-8xl">
-              <CountUp value={t.ages.from} />–<CountUp value={t.ages.to} />
+            <dt className={label}>{t.teaching.label}</dt>
+            <dd className="font-display leading-none font-semibold">
+              <span className="text-7xl lg:text-8xl">
+                <CountUp value={t.teaching.value} />
+              </span>
+              <span className="text-3xl">{t.teaching.after}</span>
             </dd>
           </div>
         </dl>

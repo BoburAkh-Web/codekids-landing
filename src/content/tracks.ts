@@ -12,6 +12,9 @@ export interface Month {
 export interface Track {
   id: TrackId;
   name: string;
+  /** Saytda ko‘rinadigan yosh guruhi */
+  audience: string;
+  /** Saytda chiqmaydi: formada yosh tanlanganda yo‘nalishni topish uchun */
   ages: [number, number];
   short: string;
   summary: string;
@@ -37,6 +40,7 @@ export const tracks: Record<TrackId, Track> = {
   robototexnika: {
     id: "robototexnika",
     name: "Robototexnika",
+    audience: "Kichik yoshli bolalar uchun",
     ages: [7, 9],
     short: "Robot yig‘adi va uni o‘zi harakatga keltiradi.",
     summary:
@@ -103,6 +107,7 @@ export const tracks: Record<TrackId, Track> = {
   junior: {
     id: "junior",
     name: "Junior",
+    audience: "O‘rta yoshdagi bolalar uchun",
     ages: [10, 13],
     short: "O‘z o‘yini, birinchi sayti va AI loyihasini yasaydi.",
     summary:
@@ -189,6 +194,7 @@ export const tracks: Record<TrackId, Track> = {
   pro: {
     id: "pro",
     name: "Pro",
+    audience: "Yuqori sinf o‘quvchilari uchun",
     ages: [14, 18],
     short: "Web dasturlash, Telegram bot va AI mahsulot.",
     summary: "Haqiqiy vositalar bilan ishlanadi: kod muharriri, GitHub, bot va AI. Oxirida ko‘rsatadigan portfolio bo‘ladi.",
@@ -260,7 +266,7 @@ export const tracks: Record<TrackId, Track> = {
           a: "AI yozgan kod to‘g‘ri yoki noto‘g‘riligini bilish uchun kodni tushunish kerak. Shuning uchun Pro’da avval dasturlash asoslari, keyin prompt engineering o‘tiladi.",
         },
         {
-          q: "14 yoki 17 yoshda boshlash kech emasmi?",
+          q: "Yuqori sinfda boshlash kech emasmi?",
           a: "Yo‘q. Dastur noldan boshlanadi va sakkiz oyda AI mahsulotgacha boradi. Muhimi yosh emas, muntazam qatnashish: haftasiga 3 marta, 1 soatdan.",
         },
         {

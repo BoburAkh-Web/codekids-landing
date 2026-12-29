@@ -108,11 +108,11 @@ export const home = {
     conclusion: "AI’dan hamma foydalanadi. Biz uni boshqarishni va natijasini tekshirishni o‘rgatamiz.",
   },
   tracks: {
-    title: "Farzandingiz necha yoshda?",
+    title: "Farzandingizga qaysi yo‘nalish mos?",
     titleNoAges: "Uchta yo‘nalish, bitta yo‘l",
-    text: "Yoshini tanlang, mos yo‘nalishni ko‘rsatamiz. Keyingi bosqichga esa yoshiga emas, tayyorgarligiga qarab o‘tadi.",
+    text: "Yosh guruhini tanlang, mos yo‘nalishni ko‘rsatamiz. Keyingi bosqichga esa yoshiga emas, tayyorgarligiga qarab o‘tadi.",
     textNoAges: "Yo‘nalishni tanlang. Keyingi bosqichga o‘quvchi tayyorgarligiga qarab o‘tadi.",
-    pickLabel: "Farzandingizning yoshi",
+    pickLabel: "Yosh guruhi",
     pickTrackLabel: "Yo‘nalish",
     programTitle: "Oylar bo‘yicha dastur",
     result: "Natija",
@@ -186,11 +186,11 @@ export const home = {
   },
   teacher: {
     title: "O‘rgatishni biladigan ustoz",
-    text: "CodeKids asoschisi shu paytgacha bolalar IT markazida ustozlik qilgan. O‘quvchiga nima qiziq, qayerda qiynaladi, qachon yordam kerak: buni kitobdan emas, darsdan biladi.",
+    text: "CodeKids asoschisi dasturlash sohasida 5 yillik tajribaga ega, dars berish tajribasi esa 3 yildan ortiq. O‘quvchiga nima qiziq, qayerda qiynaladi, qachon yordam kerak: buni kitobdan emas, darsdan biladi.",
     founder: "Asoschi va ustoz",
-    years: { before: "taxminan", value: 2, after: "yil", label: "bolalar IT markazida ustozlik" },
+    teaching: { value: 3, after: "+ yil", label: "dars berish tajribasi" },
     students: { value: 100, after: "+", label: "o‘quvchi bilan ishlagan" },
-    ages: { from: 7, to: 17, label: "yoshli o‘quvchilarga dars bergan" },
+    coding: { value: 5, after: "yil", label: "dasturlash sohasidagi umumiy tajriba" },
   },
   price: {
     title: "Oyiga bitta narx",
@@ -220,7 +220,7 @@ export const home = {
       },
       {
         q: "Qaysi guruhga tushadi?",
-        a: "Boshlanishida yoshiga qaraymiz: 7–9 yosh robototexnika, 10–13 yosh Junior, 14–18 yosh Pro. Keyingi bosqichga yoshiga emas, tayyorgarligiga qarab o‘tadi.",
+        a: "Boshlanishida yoshiga qaraymiz: kichik yoshli bolalar robototexnikaga, o‘rta yoshdagilar Junior’ga, yuqori sinf o‘quvchilari Pro’ga keladi. Keyingi bosqichga yoshiga emas, tayyorgarligiga qarab o‘tadi.",
       },
       {
         q: "Sinov darsida nima bo‘ladi?",

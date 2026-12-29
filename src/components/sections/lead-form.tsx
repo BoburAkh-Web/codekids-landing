@@ -12,9 +12,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { telegramUrl } from "@/config/site";
 import { trackList, type TrackId } from "@/content/tracks";
 import { ui } from "@/content/ui";
-import { useChildAge } from "@/lib/child-age";
 import type { LeadInput, LeadResponse, LeadValues } from "@/lib/lead";
 import { formatPhone } from "@/lib/phone";
+import { usePickedTrack } from "@/lib/picked-track";
 import { AGES, trackForAge } from "@/lib/tracks";
 
 const t = ui.form;
@@ -83,7 +83,7 @@ export function LeadForm({ defaultTrack }: { defaultTrack?: TrackId }) {
   const [result, setResult] = useState<Result>("idle");
   const trackTouched = useRef(false);
   const successRef = useRef<HTMLHeadingElement>(null);
-  const pickedAge = useChildAge();
+  const pickedTrack = usePickedTrack();
 
   const {
     register,
@@ -100,12 +100,10 @@ export function LeadForm({ defaultTrack }: { defaultTrack?: TrackId }) {
     shouldFocusError: false,
   });
 
-  // Yuqorida yosh tanlangan bo‘lsa, formada ham turadi.
+  // Yuqorida yo‘nalish tanlangan bo‘lsa, formada ham turadi.
   useEffect(() => {
-    if (pickedAge === null) return;
-    setValue("age", String(pickedAge), { shouldValidate: true });
-    if (!trackTouched.current) setValue("track", trackForAge(pickedAge), { shouldValidate: true });
-  }, [pickedAge, setValue]);
+    if (pickedTrack && !trackTouched.current) setValue("track", pickedTrack, { shouldValidate: true });
+  }, [pickedTrack, setValue]);
 
   useEffect(() => {
     if (result === "sent") successRef.current?.focus();

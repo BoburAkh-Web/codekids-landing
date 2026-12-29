@@ -11,9 +11,8 @@ import { site } from "@/config/site";
 import { home } from "@/content/home";
 import { trackList, type TrackId } from "@/content/tracks";
 import { ui } from "@/content/ui";
-import { setChildAge } from "@/lib/child-age";
 import { loadMotion } from "@/lib/motion";
-import { AGES, trackForAge } from "@/lib/tracks";
+import { setPickedTrack } from "@/lib/picked-track";
 
 const t = home.tracks;
 /** Yosh o‘sgan sari ko‘rinish jiddiylashadi */
@@ -25,7 +24,6 @@ const look: Record<TrackId, { card: string; button: string; dark: boolean; colum
 const spring = { type: "spring", duration: 0.6, bounce: 0.18 } as const;
 
 export function TrackPicker() {
-  const [age, setAge] = useState<number | null>(null);
   const [touched, setTouched] = useState(false);
   const [selected, setSelected] = useState<TrackId>("junior");
 
@@ -51,11 +49,10 @@ export function TrackPicker() {
     return () => io.disconnect();
   }, []);
 
-  function pickAge(value: number) {
-    setAge(value);
+  function pick(id: TrackId) {
     setTouched(true);
-    setSelected(trackForAge(value));
-    setChildAge(value);
+    setSelected(id);
+    setPickedTrack(id);
   }
 
   return (
@@ -63,28 +60,24 @@ export function TrackPicker() {
       {site.showAges && (
         <fieldset className="mt-8">
           <legend className="sr-only">{t.pickLabel}</legend>
-          <div className="grid max-w-4xl grid-cols-6 gap-2 md:grid-cols-12">
-            {AGES.map((value) => (
+          <div className="grid gap-2 sm:grid-cols-3 lg:max-w-5xl">
+            {trackList.map(({ id, audience }) => (
               <label
-                key={value}
+                key={id}
                 className={cn(
-                  "relative grid aspect-square min-h-11 cursor-pointer place-items-center rounded-chip font-display text-2xl font-semibold transition-transform duration-200 ease-bouncy hover:-translate-y-1 has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-navy",
-                  age === value
-                    ? "scale-108 bg-navy text-cream"
-                    : trackForAge(value) === selected
-                      ? "bg-cream text-navy"
-                      : "bg-navy/12",
+                  "relative grid min-h-14 cursor-pointer place-items-center rounded-chip px-4 py-3 text-center font-display text-xl leading-tight font-semibold transition-colors duration-200 has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-navy",
+                  id === selected ? "bg-navy text-cream" : "bg-cream text-navy",
                 )}
               >
                 <input
                   type="radio"
-                  name="oquvchi-yoshi"
-                  value={value}
-                  checked={age === value}
-                  onChange={() => pickAge(value)}
+                  name="yosh-guruhi"
+                  value={id}
+                  checked={id === selected}
+                  onChange={() => pick(id)}
                   className="absolute inset-0 size-full cursor-pointer opacity-0"
                 />
-                {value}
+                {audience}
               </label>
             ))}
           </div>
@@ -111,7 +104,7 @@ export function TrackPicker() {
                     {track.name}
                   </h3>
                   <p className={cn("mt-2 font-extrabold", open && "text-lg")}>
-                    {site.showAges && `${track.ages[0]}–${track.ages[1]} ${ui.years}, `}
+                    {site.showAges && `${track.audience}, `}
                     {track.months.length} {ui.months}
                   </p>
                   <p className={cn("mt-3", open && "text-lg")}>{track.short}</p>
@@ -119,10 +112,7 @@ export function TrackPicker() {
                     <button
                       type="button"
                       aria-label={`${track.name}: ${t.open}`}
-                      onClick={() => {
-                        setTouched(true);
-                        setSelected(track.id);
-                      }}
+                      onClick={() => pick(track.id)}
                       className={cn(
                         "mt-5 inline-flex min-h-12 items-center gap-2 rounded-full px-5 font-extrabold transition-transform duration-200 after:absolute after:inset-0 hover:-translate-y-0.5 active:translate-y-0.5",
                         style.button,

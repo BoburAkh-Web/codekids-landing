@@ -72,7 +72,7 @@ function BlockShape({ y, w, fill, hat, children }: { y: number; w: number; fill:
   );
 }
 
-/** 10–13 yosh: bloklar va ular boshqaradigan o‘yin */
+/** Junior: bloklar va ular boshqaradigan o‘yin */
 export function JuniorVisual({ assemble = false, className }: { assemble?: boolean; className?: string }) {
   const [start, repeat, move] = t.junior.blocks;
   return (
@@ -109,7 +109,7 @@ export function JuniorVisual({ assemble = false, className }: { assemble?: boole
   );
 }
 
-/** 14–18 yosh: kod, bot suhbati va AI so‘rovi */
+/** Pro: kod, bot suhbati va AI so‘rovi */
 function ProVisual() {
   return (
     <div aria-hidden="true">
