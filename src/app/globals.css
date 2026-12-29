@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-navy: #2d3250;
+  --color-navy-soft: #383e63;
+  --color-yellow: #ffc233;
+  --color-yellow-soft: #ffd98a;
+  --color-cream: #fff7ec;
+
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
+
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.55;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.35;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 1.2;
+  --text-hero: clamp(2.5rem, 1.28rem + 5.4vw, 6.5rem);
+  --text-hero--line-height: 1.04;
+  --text-title: clamp(2.125rem, 1.4rem + 3vw, 4.25rem);
+  --text-title--line-height: 1.06;
+
+  --radius-chip: 1rem;
+  --radius-card: 1.75rem;
+  --radius-panel: 2.5rem;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* O‘quv yo‘li sahnasi: faqat keng ekran va harakatga ruxsat bo‘lsa */
+@custom-variant scene (@media (min-width: 64rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference));
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background: var(--color-navy);
+    color: var(--color-navy);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  [role="tab"],
+  summary {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  /* Har qanday fonda ko‘rinadigan ikki rangli fokus */
+  :focus-visible {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 7px var(--color-cream);
+  }
+  ::selection {
+    background: var(--color-yellow);
+    color: var(--color-navy);
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 85rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* ---------- Robot ---------- */
+@layer components {
+  .rb g,
+  .rb-part {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .rb .rb-arm-l {
+    transform-origin: 100% 100%;
+  }
+  .rb .rb-arm-r {
+    transform-origin: 0% 100%;
+  }
+  .rb .rb-head {
+    transform-origin: 50% 100%;
+  }
+  .rb .rb-pupils {
+    transform: translate(calc(var(--gx, 0) * 1.9px), calc(var(--gy, 0) * 1.9px));
+    transition: transform 160ms ease-out;
+  }
+  .rb .rb-look {
+    transform: translate(calc(var(--gx, 0) * 1.4px), calc(var(--gy, 0) * 1px));
+    transition: transform 220ms ease-out;
+  }
+}
+
+@keyframes rb-assemble {
+  from {
+    transform: translate(var(--fx), var(--fy)) rotate(var(--fr));
+  }
+}
+@keyframes rb-breathe {
+  50% {
+    transform: translateY(-1.5%) scaleY(1.012);
+  }
+}
+@keyframes rb-blink {
+  50% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes rb-wave {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  15%,
+  45%,
+  75% {
+    transform: rotate(-24deg);
+  }
+  30%,
+  60% {
+    transform: rotate(14deg);
+  }
+}
+@keyframes rb-jump {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  15% {
+    transform: translateY(2%) scale(1.06, 0.92);
+  }
+  50% {
+    transform: translateY(-17%) scale(0.97, 1.04);
+  }
+  85% {
+    transform: translateY(1%) scale(1.05, 0.94);
+  }
+}
+@keyframes rb-spin {
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rb-assemble .rb-fly {
+    animation: rb-assemble 750ms var(--ease-bouncy) both;
+    animation-delay: var(--fd, 0ms);
+  }
+  .rb-breathe {
+    animation: rb-breathe 3.6s ease-in-out infinite;
+    transform-origin: 50% 100%;
+  }
+  /* Cheksiz emas: SVG ichidagi animatsiya har kadrda protsessorni band qiladi */
+  .rb-blink .rb-lids {
+    animation: rb-blink 180ms ease-in-out;
+  }
+  .rb-act-wave .rb-arm-r {
+    animation: rb-wave 1.3s ease-in-out;
+  }
+  .rb-act-jump {
+    animation: rb-jump 800ms ease-in-out;
+    transform-origin: 50% 100%;
+  }
+  .rb-act-spin {
+    animation: rb-spin 900ms var(--ease-soft);
+  }
+}
+
+/* ---------- Umumiy harakatlar ---------- */
+@keyframes swipe {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes pop-in {
+  from {
+    transform: translateY(14px) scale(0.96);
+    opacity: 0;
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-7px);
+  }
+  40%,
+  80% {
+    transform: translateX(7px);
+  }
+}
+@keyframes twinkle {
+  50% {
+    transform: scale(1.12) rotate(8deg);
+  }
+}
+@keyframes confetti {
+  0% {
+    transform: translate(0, 0) rotate(0) scale(0.4);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--cx), var(--cy)) rotate(var(--cr)) scale(1);
+    opacity: 0;
+  }
+}
+@keyframes key-press {
+  0%,
+  12%,
+  100% {
+    transform: translateY(0);
+  }
+  6% {
+    transform: translateY(5px);
+  }
+}
+@keyframes drift {
+  50% {
+    transform: translate(3%, -4%) rotate(6deg);
+  }
+}
+
+@utility animate-pop-in {
+  animation: pop-in 400ms var(--ease-soft) both;
+}
+@utility animate-shake {
+  animation: shake 420ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}
