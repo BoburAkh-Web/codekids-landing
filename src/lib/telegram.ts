@@ -15,7 +15,7 @@ export function leadMessage(lead: LeadValues): string {
     "",
     `<b>Ota-ona:</b> ${escapeHtml(lead.name)}`,
     `<b>Telefon:</b> ${toE164(lead.phone)} (${formatPhone(lead.phone)})`,
-    `<b>Bolaning yoshi:</b> ${escapeHtml(lead.age)}`,
+    `<b>O‘quvchining yoshi:</b> ${escapeHtml(lead.age)}`,
     `<b>Yo‘nalish:</b> ${escapeHtml(track)}`,
   ];
   if (lead.note) lines.push(`<b>Izoh:</b> ${escapeHtml(lead.note)}`);

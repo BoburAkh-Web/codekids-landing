@@ -2,8 +2,7 @@
 
 import { Tabs } from "radix-ui";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { RobotIcon } from "@/components/robot/robot-icon";
-import { RobotSvg } from "@/components/robot/robot-svg";
+import { MonthArt } from "@/components/visuals/month-art";
 import { home } from "@/content/home";
 import { trackList, tracks, type Track, type TrackId } from "@/content/tracks";
 
@@ -11,10 +10,13 @@ const SCENE = "(min-width: 64rem) and (min-height: 40rem) and (prefers-reduced-m
 const PHONE = "((max-width: 63.99rem) or (max-height: 39.99rem)) and (prefers-reduced-motion: no-preference)";
 
 const W = 1200;
-const H = 330;
-const ROBOT = 150;
-const DOTS = 56;
+/** Yo‘l egallagan qism: balandlik bo‘sh joyga ketmasin */
+const TOP = 118;
+const H = 212;
+const POINTS = 160;
 const WAVE = 240;
+/** Telefondagi nuqta o‘lchami */
+const DOT = 32;
 
 /** Yo‘l formulasi: f 0..1 oralig‘ida. */
 const road = (f: number) => ({
@@ -24,18 +26,20 @@ const road = (f: number) => ({
 /** Telefondagi vertikal yo‘l: takrorlanadigan sinus, choklari bilinmaydi */
 const sway = (y: number) => Math.sin((y / WAVE) * Math.PI * 2) * 13;
 const round = (n: number) => Math.round(n * 10) / 10;
-const roadPath = Array.from({ length: 81 }, (_, i) => {
-  const p = road(i / 80);
-  return `${i ? "L" : "M"}${round(p.x)} ${round(p.y)}`;
-}).join("");
+const points = Array.from({ length: POINTS + 1 }, (_, i) => road(i / POINTS));
+const roadPath = points.map((p, i) => `${i ? "L" : "M"}${round(p.x)} ${round(p.y)}`).join("");
+/** Yo‘l boshidan har nuqtagacha bo‘lgan uzunlik: chiziq aynan nuqtagacha chiziladi */
+const lengths = points.reduce<number[]>((sum, p, i) => {
+  const before = points[i - 1];
+  return [...sum, before ? sum[i - 1]! + Math.hypot(p.x - before.x, p.y - before.y) : 0];
+}, []);
+const roadLength = Math.ceil(lengths[POINTS]!);
+function lengthAt(f: number) {
+  const i = Math.min(POINTS - 1, Math.floor(f * POINTS));
+  return lengths[i]! + (lengths[i + 1]! - lengths[i]!) * (f * POINTS - i);
+}
 const lane = Array.from({ length: 36 }, (_, i) => `${i ? "L" : "M"}${round(32 + sway(i * 8 - 20))} ${i * 8 - 20}`).join("");
-const dots = Array.from({ length: DOTS }, (_, i) => {
-  const f = i / (DOTS - 1);
-  const p = road(f);
-  return { f, x: round(p.x), y: round(p.y) };
-});
-
-/** Scroll ulushini bekatlarga ajratadi: robot har bekatda to‘xtab turadi. */
+/** Scroll ulushini bekatlarga ajratadi: nuqta har bekatda to‘xtab turadi. */
 function stationAt(progress: number, count: number) {
   const raw = Math.min(progress * count, count - 0.001);
   const index = Math.floor(raw);
@@ -50,7 +54,7 @@ function MonthCard({ track, index }: { track: Track; index: number }) {
   return (
     <div
       key={`${track.id}-${index}`}
-      className="mx-auto flex max-w-3xl animate-pop-in items-center gap-7 rounded-panel bg-yellow px-8 py-6"
+      className="mx-auto flex max-w-4xl animate-pop-in items-center gap-7 rounded-panel bg-yellow py-5 pr-5 pl-8"
     >
       <p className="shrink-0 font-display leading-none font-semibold">
         <span className="text-[5rem]">{index + 1}</span>
@@ -60,34 +64,49 @@ function MonthCard({ track, index }: { track: Track; index: number }) {
         <p className="font-display text-2xl font-semibold">{month.title}</p>
         <p className="mt-1.5 text-lg">{month.make}</p>
       </div>
+      <MonthArt track={track.id} index={index} className="ml-auto w-52 shrink-0" />
     </div>
   );
 }
 
-function RoadList({ track }: { track: Track }) {
+const laneImage = (stroke: string, width: number) =>
+  `url("data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns='http://www.w3.org/2000/svg' width='64' height='${WAVE}' fill='none'><path d='${lane}' stroke='${stroke}' stroke-width='${width}'/></svg>`,
+  )}")`;
+/** Yo‘l nuqta markazidan boshlanadi, shuning uchun naqsh yarim nuqtaga suriladi */
+const laneStyle = { backgroundSize: `64px ${WAVE}px`, backgroundPosition: `0 ${-DOT / 2}px` };
+
+function RoadList({ track, live }: { track: Track; live: boolean }) {
   return (
-    <div className="relative mx-auto mt-8 max-w-2xl pl-20 md:pl-28" data-road={track.id}>
+    <div className="relative mx-auto mt-8 max-w-2xl pl-18 md:pl-24" data-road={track.id}>
       <div
         aria-hidden="true"
-        className="absolute inset-y-0 left-0 w-16 bg-repeat-y"
-        style={{
-          backgroundSize: `64px ${WAVE}px`,
-          backgroundImage: `url("data:image/svg+xml,${encodeURIComponent(
-            `<svg xmlns='http://www.w3.org/2000/svg' width='64' height='${WAVE}' fill='none'><path d='${lane}' stroke='#2D3250' stroke-width='22'/><path d='${lane}' stroke='#FFC233' stroke-width='4' stroke-dasharray='12 12.05'/></svg>`,
-          )}")`,
-        }}
+        className="absolute inset-y-4 left-0 w-16 bg-repeat-y"
+        style={{ ...laneStyle, backgroundImage: laneImage("#2D3250", 20) }}
       />
-      <div aria-hidden="true" data-walker className="absolute top-0 left-0 z-10 w-16">
-        <span className="absolute -inset-1 rounded-full bg-yellow ring-4 ring-cream" />
-        <RobotIcon className="relative block w-full p-1.5" />
-      </div>
+      <div
+        aria-hidden="true"
+        data-trail
+        className="absolute inset-y-4 left-0 w-16 bg-repeat-y [clip-path:inset(0_0_100%_0)]"
+        style={{ ...laneStyle, backgroundImage: laneImage("#FFC233", 7) }}
+      />
+      <span
+        aria-hidden="true"
+        data-walker
+        className="absolute top-0 left-4 z-10 rounded-full border-4 border-navy bg-yellow ring-4 ring-cream"
+        style={{ width: DOT, height: DOT }}
+      />
       <ol className="space-y-4 pt-2 pb-6">
         {track.months.map((month, i) => (
-          <li key={month.title} className="rounded-card border-3 border-navy/15 p-5">
-            <h3 className="font-display text-xl font-semibold">
-              {i + 1}-{home.journey.month}. {month.title}
-            </h3>
-            <p className="mt-1">{month.make}</p>
+          <li key={month.title} className="rounded-card border-3 border-navy/15 p-5 md:flex md:items-center md:justify-between md:gap-6">
+            <div>
+              <h3 className="font-display text-xl font-semibold">
+                {i + 1}-{home.journey.month}. {month.title}
+              </h3>
+              <p className="mt-1">{month.make}</p>
+            </div>
+            {/* Joyi oldindan band: rasm keyin chiqsa ham sahifa surilmaydi */}
+            <div className="mt-4 aspect-3/2 w-full max-w-60 shrink-0 md:mt-0 md:w-44">{live && <MonthArt track={track.id} index={i} className="w-full" />}</div>
           </li>
         ))}
       </ol>
@@ -98,7 +117,7 @@ function RoadList({ track }: { track: Track }) {
 export function JourneyRoad({ children }: { children: ReactNode }) {
   const wrap = useRef<HTMLDivElement>(null);
   const walker = useRef<SVGGElement>(null);
-  const dotsRef = useRef<SVGGElement>(null);
+  const trail = useRef<SVGPathElement>(null);
   const [trackId, setTrackId] = useState<TrackId>("junior");
   const [station, setStation] = useState(0);
   const [near, setNear] = useState(false);
@@ -149,13 +168,8 @@ export function JourneyRoad({ children }: { children: ReactNode }) {
           const at = stationAt(state.p, count);
           const f = at / (count - 1);
           const p = road(f);
-          const ahead = road(Math.min(1, f + 0.01));
-          const moving = Math.abs(at - Math.round(at)) > 0.02;
-          const tilt = moving ? (Math.atan2(ahead.y - p.y, ahead.x - p.x) * 180) / Math.PI : 0;
-          gsap.set(walker.current, { x: p.x - ROBOT / 2, y: p.y - ROBOT * 0.98, rotation: tilt * 0.45, transformOrigin: "50% 100%" });
-          dotsRef.current?.childNodes.forEach((node, i) => {
-            if (node instanceof SVGElement) node.style.opacity = dots[i]!.f <= f + 0.002 ? "1" : "0";
-          });
+          gsap.set(walker.current, { x: p.x, y: p.y });
+          if (trail.current) trail.current.style.strokeDashoffset = String(roadLength - lengthAt(f));
           setStation(Math.round(at));
         };
         gsap.to(state, {
@@ -169,26 +183,21 @@ export function JourneyRoad({ children }: { children: ReactNode }) {
 
       mm.add(PHONE, () => {
         const list = el.querySelector<HTMLElement>(`[data-road="${trackId}"]`);
-        const robot = list?.querySelector<HTMLElement>("[data-walker]");
-        if (!list || !robot) return;
-        const max = () => list.offsetHeight - robot.offsetHeight;
+        const dot = list?.querySelector<HTMLElement>("[data-walker]");
+        const line = list?.querySelector<HTMLElement>("[data-trail]");
+        if (!list || !dot || !line) return;
         gsap.fromTo(
-          robot,
+          dot,
           { y: 0 },
           {
-            y: max,
+            y: () => list.offsetHeight - DOT,
             ease: "none",
-            scrollTrigger: {
-              trigger: list,
-              start: "top 45%",
-              end: "bottom 60%",
-              scrub: 0.4,
-              invalidateOnRefresh: true,
-              onUpdate: () => {
-                const y = Number(gsap.getProperty(robot, "y"));
-                gsap.set(robot, { x: sway(y + 32) });
-              },
+            onUpdate: () => {
+              const y = Number(gsap.getProperty(dot, "y")) + DOT / 2;
+              gsap.set(dot, { x: sway(y) });
+              line.style.clipPath = `inset(0 0 ${Math.max(0, list.offsetHeight - DOT / 2 - y)}px 0)`;
             },
+            scrollTrigger: { trigger: list, start: "top 45%", end: "bottom 60%", scrub: 0.4, invalidateOnRefresh: true },
           },
         );
       });
@@ -233,17 +242,23 @@ export function JourneyRoad({ children }: { children: ReactNode }) {
 
           {wide && (
             <div aria-hidden="true" className="hidden scene:block">
-              <svg viewBox={`0 0 ${W} ${H}`} className="mt-4 w-full overflow-visible" style={{ maxHeight: "44svh" }}>
-                <path d={roadPath} fill="none" stroke="#2D3250" strokeWidth="46" strokeLinecap="round" strokeLinejoin="round" />
-                <g fill="#FFF7EC" opacity="0.35">
-                  {dots.map((d) => (
-                    <circle key={d.f} cx={d.x} cy={d.y} r="3.500" />
-                  ))}
-                </g>
-                <g ref={dotsRef} fill="#FFC233">
-                  {dots.map((d, i) => (
-                    <circle key={d.f} cx={d.x} cy={d.y} r="5" style={{ opacity: i ? 0 : 1 }} />
-                  ))}
+              <svg viewBox={`0 ${TOP} ${W} ${H}`} className="mt-8 w-full overflow-visible" style={{ maxHeight: "38svh" }}>
+                <path d={roadPath} fill="none" stroke="#2D3250" strokeWidth="34" strokeLinecap="round" strokeLinejoin="round" />
+                <path
+                  ref={trail}
+                  d={roadPath}
+                  fill="none"
+                  stroke="#FFC233"
+                  strokeWidth="9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeDasharray={roadLength}
+                  strokeDashoffset={roadLength}
+                />
+                {/* Nuqta bekat ostidan o‘tadi, halqasi esa bekatni ajratib turadi */}
+                <g ref={walker} transform={`translate(${start.x} ${start.y})`}>
+                  <circle r="40" fill="none" stroke="#FFC233" strokeWidth="7" />
+                  <circle r="19" fill="#FFC233" stroke="#2D3250" strokeWidth="5" />
                 </g>
                 {track.months.map((month, i) => {
                   const p = road(i / (count - 1));
@@ -258,13 +273,8 @@ export function JourneyRoad({ children }: { children: ReactNode }) {
                     </g>
                   );
                 })}
-                <g ref={walker} transform={`translate(${start.x - ROBOT / 2} ${start.y - ROBOT * 0.98})`}>
-                  <g transform="translate(0 -26)">
-                    <RobotSizer trackId={trackId} />
-                  </g>
-                </g>
               </svg>
-              <div className="mt-5 min-h-34">
+              <div className="mt-5 min-h-44">
                 <MonthCard track={track} index={Math.min(station, count - 1)} />
               </div>
             </div>
@@ -272,19 +282,11 @@ export function JourneyRoad({ children }: { children: ReactNode }) {
 
           {trackList.map((item) => (
             <Tabs.Content key={item.id} value={item.id} forceMount className="nojs-show scene:sr-only data-[state=inactive]:hidden">
-              <RoadList track={item} />
+              <RoadList track={item} live={!wide && near && item.id === trackId} />
             </Tabs.Content>
           ))}
         </div>
       </Tabs.Root>
     </div>
-  );
-}
-
-function RobotSizer({ trackId }: { trackId: TrackId }) {
-  return (
-    <svg width={ROBOT} height={ROBOT} viewBox="0 0 100 100" overflow="visible">
-      <RobotSvg key={trackId} kit={trackId} />
-    </svg>
   );
 }

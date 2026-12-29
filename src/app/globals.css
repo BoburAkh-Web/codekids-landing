@@ -11,6 +11,7 @@
   --color-cream: #fff7ec;
 
   --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
   --font-display: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
 
   --text-sm: 0.9375rem;
@@ -98,10 +99,63 @@
   }
 }
 
-/* ---------- Robot ---------- */
+/* ---------- Hero sahnasi ---------- */
+@layer components {
+  .tilt {
+    transform: perspective(60rem) rotateY(calc(var(--gx, 0) * 7deg)) rotateX(calc(var(--gy, 0) * -5deg));
+    transition: transform 250ms ease-out;
+  }
+  .hero-result {
+    transform-box: fill-box;
+    transform-origin: 0 100%;
+    transition:
+      opacity 200ms,
+      transform 300ms var(--ease-soft);
+  }
+  .hero-result[data-on="false"] {
+    opacity: 0;
+    transform: translateY(20%) scale(0.92);
+  }
+  .hero-signal {
+    opacity: 0;
+    animation: hero-signal 650ms ease-in-out;
+  }
+  .hero-node {
+    opacity: 0;
+    animation: hero-node 1600ms ease-in-out;
+  }
+}
+@keyframes hero-signal {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translate(var(--sx), var(--sy));
+  }
+}
+@keyframes hero-node {
+  20%,
+  70% {
+    opacity: 1;
+  }
+}
+
+/* Harakat o‘chirilgan bo‘lsa, hamma natija birdan ko‘rinadi */
+@media (prefers-reduced-motion: reduce) {
+  .hero-result[data-on="false"] {
+    opacity: 1;
+    transform: none;
+  }
+  .hero-result.hero-wait {
+    opacity: 0;
+  }
+}
+
+/* ---------- Robot (faqat robototexnika) ---------- */
 @layer components {
   .rb g,
-  .rb-part {
+  .fly {
     transform-box: fill-box;
     transform-origin: center;
   }
@@ -110,9 +164,6 @@
   }
   .rb .rb-arm-r {
     transform-origin: 0% 100%;
-  }
-  .rb .rb-head {
-    transform-origin: 50% 100%;
   }
   .rb .rb-pupils {
     transform: translate(calc(var(--gx, 0) * 1.9px), calc(var(--gy, 0) * 1.9px));
@@ -124,7 +175,7 @@
   }
 }
 
-@keyframes rb-assemble {
+@keyframes assemble {
   from {
     transform: translate(var(--fx), var(--fy)) rotate(var(--fr));
   }
@@ -176,8 +227,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .rb-assemble .rb-fly {
-    animation: rb-assemble 750ms var(--ease-bouncy) both;
+  .assemble .fly {
+    animation: assemble 750ms var(--ease-bouncy) both;
     animation-delay: var(--fd, 0ms);
   }
   .rb-breathe {
@@ -200,7 +251,199 @@
   }
 }
 
+/* ---------- Oy rasmlari: faqat ekranda ko‘ringanda harakatlanadi ---------- */
+.art *,
+.motor-spin,
+.game-hop {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.art-draw {
+  stroke-dasharray: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .art [class*="art-"] {
+    animation: 5s var(--ease-soft) var(--w, 0ms) infinite both paused;
+  }
+  .art.art-live [class*="art-"] {
+    animation-play-state: running;
+  }
+  .art .art-show {
+    animation-name: art-show;
+  }
+  .art .art-type {
+    animation-name: art-type;
+    transform-origin: 0 50%;
+  }
+  .art .art-draw {
+    animation-name: art-draw;
+    animation-timing-function: ease-in-out;
+  }
+  .art .art-move {
+    animation-name: art-move;
+    animation-timing-function: ease-in-out;
+  }
+  .art .art-blink {
+    animation-name: art-blink;
+    animation-duration: 2s;
+  }
+  .art .art-spin {
+    animation-name: spin;
+    animation-duration: 4s;
+    animation-timing-function: linear;
+  }
+  .art .art-wave {
+    animation-name: art-wave;
+    animation-duration: 1.4s;
+    animation-timing-function: ease-in-out;
+  }
+  .art .art-jump {
+    animation-name: art-jump;
+    animation-duration: 2.4s;
+  }
+  .art .art-focus {
+    animation-name: art-focus;
+  }
+  .art .art-press {
+    animation-name: art-press;
+    animation-duration: 2.4s;
+  }
+  .motor-spin {
+    animation: spin 2.5s linear 3;
+  }
+  .game-hop {
+    animation: art-jump 2.4s var(--ease-soft) 1s 3;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes art-show {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  9%,
+  94% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes art-type {
+  0% {
+    transform: scaleX(0);
+  }
+  14%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes art-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  25%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes art-move {
+  0%,
+  15%,
+  85%,
+  100% {
+    transform: none;
+  }
+  40%,
+  60% {
+    transform: translate(var(--mx), var(--my));
+  }
+}
+@keyframes art-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes art-wave {
+  50% {
+    transform: scaleY(0.35);
+  }
+}
+@keyframes art-jump {
+  0%,
+  45%,
+  100% {
+    transform: none;
+  }
+  22% {
+    transform: translateY(-90%);
+  }
+}
+@keyframes art-focus {
+  0% {
+    transform: scale(1.12);
+  }
+  15%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes art-press {
+  0%,
+  40%,
+  60%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateY(2px) scale(0.96);
+  }
+}
+
+/* ---------- Ariza yuborildi: xabar uchib ketadi, belgi chiziladi ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .sent-plane {
+    animation: sent-plane 700ms cubic-bezier(0.5, 0, 0.8, 0.4) both;
+  }
+  .sent-check {
+    stroke-dasharray: 1;
+    animation: sent-check 450ms ease-out 650ms backwards;
+  }
+}
+.sent-plane {
+  opacity: 0;
+}
+@keyframes sent-plane {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-6px, 6px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(90px, -80px) scale(0.6);
+  }
+}
+@keyframes sent-check {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
 /* ---------- Umumiy harakatlar ---------- */
+@keyframes nudge {
+  50% {
+    transform: scale(1.22);
+  }
+}
 @keyframes swipe {
   from {
     transform: scaleX(0);
@@ -252,11 +495,6 @@
   }
   6% {
     transform: translateY(5px);
-  }
-}
-@keyframes drift {
-  50% {
-    transform: translate(3%, -4%) rotate(6deg);
   }
 }
 

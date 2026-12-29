@@ -1,5 +1,5 @@
 import { ArrowDown } from "lucide-react";
-import { RobotStage } from "@/components/robot/robot-stage";
+import { HeroStage } from "@/components/hero-scene/hero-stage";
 import { CtaLink } from "@/components/ui/cta-link";
 import { site } from "@/config/site";
 import { home } from "@/content/home";
@@ -50,7 +50,7 @@ export function Hero() {
           </div>
         </div>
         <div className="mx-auto w-full max-w-[26rem] lg:-mr-[6%] lg:w-[108%] lg:max-w-none">
-          <RobotStage />
+          <HeroStage />
         </div>
       </div>
     </section>

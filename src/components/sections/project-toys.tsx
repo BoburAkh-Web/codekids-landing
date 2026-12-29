@@ -3,7 +3,6 @@
 import { cn } from "cn";
 import { useEffect, useRef, useState } from "react";
 import { home } from "@/content/home";
-import { loadMotion } from "@/lib/motion";
 
 const t = home.projects;
 
@@ -98,59 +97,6 @@ export function GradientToy() {
       ))}
       <span className="absolute bottom-4 left-4 rounded-full bg-navy px-5 py-3 font-extrabold text-cream transition-transform duration-200 ease-bouncy group-hover:scale-105 group-active:scale-95 md:bottom-6 md:left-6">
         {t.gradient.action}
-      </span>
-    </button>
-  );
-}
-
-export function Jumper() {
-  const [count, setCount] = useState(0);
-  const hero = useRef<HTMLSpanElement>(null);
-
-  async function jump() {
-    setCount((c) => c + 1);
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const { animate } = await loadMotion();
-    if (!hero.current) return;
-    animate(
-      hero.current,
-      {
-        transform: [
-          "translateY(0%) scale(1, 1)",
-          "translateY(4%) scale(1.14, 0.8)",
-          "translateY(-95%) scale(0.92, 1.1)",
-          "translateY(3%) scale(1.12, 0.84)",
-          "translateY(0%) scale(1, 1)",
-        ],
-      },
-      { duration: 0.75, times: [0, 0.16, 0.52, 0.84, 1], ease: ["easeOut", "easeOut", "easeIn", "easeOut"] },
-    );
-  }
-
-  return (
-    <button
-      type="button"
-      onClick={jump}
-      aria-label={t.jumper.action}
-      className="relative block min-h-80 w-full grow overflow-hidden rounded-panel bg-cream text-navy"
-    >
-      <span className="absolute top-5 left-6 font-display text-xl font-semibold">
-        {t.jumper.count}: {count}
-      </span>
-      <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[24%] bg-yellow" />
-      <span aria-hidden="true" className="absolute bottom-[8%] left-[10%] h-3 w-16 rounded-full bg-navy/15" />
-      <span aria-hidden="true" className="absolute right-[8%] bottom-[15%] h-3 w-24 rounded-full bg-navy/15" />
-      <span ref={hero} className="absolute bottom-[15%] left-1/2 -ml-20 block w-40 origin-bottom lg:-ml-24 lg:w-48">
-        <svg viewBox="0 0 120 120" aria-hidden="true" className="block w-full">
-          <path d="M38 98v14M82 98v14" stroke="#2D3250" strokeWidth="11" strokeLinecap="round" />
-          <path d="M24 44L20 14 46 28Q60 23 74 28L100 14 96 44Q106 60 100 80 92 104 60 104T20 80Q14 60 24 44Z" fill="#2D3250" stroke="#2D3250" strokeWidth="6" strokeLinejoin="round" />
-          <ellipse cx="60" cy="82" rx="22" ry="15" fill="#FFD98A" />
-          <circle cx="42" cy="54" r="10" fill="#FFF7EC" />
-          <circle cx="78" cy="54" r="10" fill="#FFF7EC" />
-          <circle cx="44" cy="55" r="4.500" fill="#2D3250" />
-          <circle cx="76" cy="55" r="4.500" fill="#2D3250" />
-          <path d="M52 78q8 8 16 0" fill="none" stroke="#2D3250" strokeWidth="4" strokeLinecap="round" />
-        </svg>
       </span>
     </button>
   );

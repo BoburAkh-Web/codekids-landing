@@ -4,8 +4,9 @@ import { cn } from "cn";
 import { ArrowRight, Plus } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { RobotSvg } from "@/components/robot/robot-svg";
 import { CtaLink } from "@/components/ui/cta-link";
+import { MonthArt } from "@/components/visuals/month-art";
+import { RobotCorner, TrackVisual } from "@/components/visuals/track-visual";
 import { site } from "@/config/site";
 import { home } from "@/content/home";
 import { trackList, type TrackId } from "@/content/tracks";
@@ -15,6 +16,12 @@ import { loadMotion } from "@/lib/motion";
 import { AGES, trackForAge } from "@/lib/tracks";
 
 const t = home.tracks;
+/** Yosh o‘sgan sari ko‘rinish jiddiylashadi */
+const look: Record<TrackId, { card: string; button: string; dark: boolean; column: string }> = {
+  robototexnika: { card: "bg-yellow text-navy", button: "bg-navy text-cream", dark: false, column: "lg:grid-cols-[minmax(0,1fr)_minmax(0,17rem)]" },
+  junior: { card: "bg-cream text-navy [--key:var(--color-navy)]", button: "bg-yellow text-navy", dark: false, column: "lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]" },
+  pro: { card: "bg-navy text-cream", button: "bg-yellow text-navy", dark: true, column: "lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]" },
+};
 const spring = { type: "spring", duration: 0.6, bounce: 0.18 } as const;
 
 export function TrackPicker() {
@@ -61,17 +68,17 @@ export function TrackPicker() {
               <label
                 key={value}
                 className={cn(
-                  "relative grid aspect-square min-h-11 cursor-pointer place-items-center rounded-chip font-display text-2xl font-semibold transition-transform duration-200 ease-bouncy hover:-translate-y-1 has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-cream",
+                  "relative grid aspect-square min-h-11 cursor-pointer place-items-center rounded-chip font-display text-2xl font-semibold transition-transform duration-200 ease-bouncy hover:-translate-y-1 has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-navy",
                   age === value
-                    ? "scale-108 bg-yellow text-navy"
+                    ? "scale-108 bg-navy text-cream"
                     : trackForAge(value) === selected
                       ? "bg-cream text-navy"
-                      : "bg-navy-soft text-cream",
+                      : "bg-navy/12",
                 )}
               >
                 <input
                   type="radio"
-                  name="bola-yoshi"
+                  name="oquvchi-yoshi"
                   value={value}
                   checked={age === value}
                   onChange={() => pickAge(value)}
@@ -87,21 +94,23 @@ export function TrackPicker() {
       <div ref={cards} className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-stretch">
         {trackList.map((track) => {
           const open = track.id === selected;
+          const style = look[track.id];
           const cardClass = cn(
             "relative overflow-hidden lg:min-h-120",
-            open ? "order-first bg-cream text-navy lg:order-none lg:flex-[3.4]" : "bg-navy-soft lg:min-w-0 lg:flex-1",
+            style.card,
+            open ? "order-first lg:order-none lg:flex-[3.4]" : "lg:min-w-0 lg:flex-1",
           );
           const bodyClass = cn("h-full", open ? "p-6 md:p-10" : "p-6");
           const body = (
             <>
-              <div className={cn(open && "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,17rem)] lg:gap-10")}>
+              <div className={cn(open && "lg:grid lg:gap-10", open && style.column)}>
                 <div>
                   <h3
                     className={cn("font-display font-semibold", open ? "text-[clamp(2rem,1.4rem+2.4vw,3.25rem)] leading-none" : "text-2xl")}
                   >
                     {track.name}
                   </h3>
-                  <p className={cn("mt-2 font-extrabold", open ? "text-lg" : "text-yellow-soft")}>
+                  <p className={cn("mt-2 font-extrabold", open && "text-lg")}>
                     {site.showAges && `${track.ages[0]}–${track.ages[1]} ${ui.years}, `}
                     {track.months.length} {ui.months}
                   </p>
@@ -114,7 +123,10 @@ export function TrackPicker() {
                         setTouched(true);
                         setSelected(track.id);
                       }}
-                      className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-yellow px-5 font-extrabold text-navy transition-transform duration-200 after:absolute after:inset-0 hover:-translate-y-0.5 active:translate-y-0.5"
+                      className={cn(
+                        "mt-5 inline-flex min-h-12 items-center gap-2 rounded-full px-5 font-extrabold transition-transform duration-200 after:absolute after:inset-0 hover:-translate-y-0.5 active:translate-y-0.5",
+                        style.button,
+                      )}
                     >
                       <Plus aria-hidden="true" className="size-5" strokeWidth={3} />
                       {t.open}
@@ -123,8 +135,8 @@ export function TrackPicker() {
                   <p className={cn("nojs-show mt-3", !open && "hidden")}>{track.summary}</p>
                 </div>
                 {open && (
-                  <div className="mx-auto mt-6 w-48 rounded-full bg-yellow p-7 lg:mt-0 lg:w-full lg:self-start">
-                    <RobotSvg assemble={touched} kit={track.id} className="block w-full" />
+                  <div className="mt-6 lg:mt-0">
+                    <TrackVisual id={track.id} assemble={touched} />
                   </div>
                 )}
               </div>
@@ -133,7 +145,7 @@ export function TrackPicker() {
                 <ol className="mt-3 grid gap-x-8 sm:grid-cols-2">
                   {track.months.map((month, i) => (
                     <li key={month.title} className="flex items-center gap-3 border-b-2 border-current/15 py-2.5 font-bold">
-                      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-yellow font-display text-navy">{i + 1}</span>
+                      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-yellow font-display text-navy ring-2 ring-navy">{i + 1}</span>
                       {month.title}
                     </li>
                   ))}
@@ -142,10 +154,10 @@ export function TrackPicker() {
                   <strong>{t.result}:</strong> {track.result}.
                 </p>
                 <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
-                  <CtaLink />
+                  <CtaLink tone={track.id === "robototexnika" ? "navy" : "yellow"} />
                   <Link
                     href={`/${track.id}`}
-                    className="inline-flex min-h-12 items-center justify-center gap-2 font-extrabold underline decoration-yellow decoration-3 underline-offset-8"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 font-extrabold underline decoration-current/40 decoration-3 underline-offset-8"
                   >
                     <span className="sr-only">{track.name}: </span>
                     {t.more}
@@ -156,8 +168,12 @@ export function TrackPicker() {
             </>
           );
           const corner = !open && (
-            <div className="absolute inset-x-6 bottom-6 hidden rounded-full bg-yellow p-[14%] lg:block">
-              <RobotSvg kit={track.id} className="block w-full" />
+            <div className="absolute inset-x-6 bottom-6 hidden lg:block">
+              {track.id === "robototexnika" ? (
+                <RobotCorner />
+              ) : (
+                <MonthArt track={track.id} index={track.id === "junior" ? 2 : 5} className={cn("w-full", style.dark && "bg-navy-soft")} />
+              )}
             </div>
           );
           return lib ? (

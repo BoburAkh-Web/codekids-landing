@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Ai } from "@/components/sections/ai";
 import { Enroll } from "@/components/sections/enroll";
 import { Faq } from "@/components/sections/faq";
 import { Game } from "@/components/sections/game";
@@ -36,6 +37,7 @@ export default function HomePage() {
       ))}
       <Hero />
       <Game />
+      <Ai />
       <Tracks />
       <Journey />
       <Projects />

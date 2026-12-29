@@ -4,6 +4,7 @@ import { ImageResponse } from "next/og";
 import { site } from "@/config/site";
 import { home } from "@/content/home";
 import { ui } from "@/content/ui";
+import { highlight, tokenColor } from "@/lib/highlight";
 
 export const alt = ui.og.alt;
 export const size = { width: 1200, height: 630 };
@@ -12,32 +13,61 @@ export const contentType = "image/png";
 const NAVY = "#2D3250";
 const CREAM = "#FFF7EC";
 const YELLOW = "#FFC233";
+const LIGHT = "#FFD98A";
+const SOFT = "#383E63";
+
+/** AI tarmog‘i: [x, y] qatlamlar bo‘yicha */
+const layers = [
+  [
+    [20, 60],
+    [20, 120],
+  ],
+  [
+    [95, 25],
+    [95, 90],
+    [95, 155],
+  ],
+  [
+    [170, 60],
+    [170, 120],
+  ],
+] as const;
+const links = [...layers[0].flatMap((a) => layers[1].map((b) => [a, b] as const)), ...layers[1].flatMap((a) => layers[2].map((b) => [a, b] as const))];
 
 export default async function Image() {
-  const font = await readFile(join(process.cwd(), "src/assets/Fredoka-SemiBold.ttf"));
+  const [font, mono] = await Promise.all(["Fredoka-SemiBold.ttf", "JetBrainsMono-Medium.ttf"].map((file) => readFile(join(process.cwd(), "src/assets", file))));
   const { before, accent, after } = home.hero;
   return new ImageResponse(
     (
       <div style={{ display: "flex", width: "100%", height: "100%", background: NAVY, color: CREAM, fontFamily: "Fredoka", position: "relative" }}>
         <div style={{ position: "absolute", right: -90, top: 45, width: 540, height: 540, borderRadius: 540, background: YELLOW, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <svg width="390" height="390" viewBox="0 0 100 100">
-            <path d="M50 18V8" stroke={NAVY} strokeWidth="4" strokeLinecap="round" />
-            <circle cx="50" cy="7" r="4" fill={CREAM} stroke={NAVY} strokeWidth="2.5" />
-            <rect x="28" y="18" width="44" height="28" rx="9" fill={NAVY} />
-            <circle cx="41" cy="31" r="5" fill={CREAM} />
-            <circle cx="59" cy="31" r="5" fill={CREAM} />
-            <path d="M44 40h12" stroke={YELLOW} strokeWidth="3" strokeLinecap="round" />
-            <path d="M26 56L12 44M74 56l14-16" stroke={NAVY} strokeWidth="6" strokeLinecap="round" />
-            <circle cx="11" cy="42" r="5" fill={NAVY} />
-            <circle cx="89" cy="38" r="5" fill={NAVY} />
-            <rect x="24" y="50" width="52" height="28" rx="7" fill={NAVY} />
-            <circle cx="50" cy="64" r="8" fill={YELLOW} />
-            <circle cx="50" cy="64" r="3" fill={NAVY} />
-            <circle cx="33" cy="86" r="9" fill={NAVY} />
-            <circle cx="33" cy="86" r="3.5" fill={CREAM} />
-            <circle cx="67" cy="86" r="9" fill={NAVY} />
-            <circle cx="67" cy="86" r="3.5" fill={CREAM} />
+          <svg width="190" height="180" viewBox="0 0 190 180" style={{ position: "absolute", left: 130, top: 20 }}>
+            {links.map(([a, b], i) => (
+              <line key={i} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={NAVY} strokeWidth="5" />
+            ))}
+            {layers.flat().map(([x, y], i) => (
+              <circle key={i} cx={x} cy={y} r="15" fill={i % 3 === 1 ? CREAM : NAVY} stroke={NAVY} strokeWidth="5" />
+            ))}
           </svg>
+          <div style={{ position: "absolute", left: 0, top: 214, width: 440, display: "flex", flexDirection: "column", background: SOFT, borderRadius: 28 }}>
+            <div style={{ display: "flex", alignItems: "center", padding: "18px 26px", borderBottom: `3px solid ${NAVY}`, fontFamily: "Mono", fontSize: 21 }}>
+              {[YELLOW, LIGHT, CREAM].map((color) => (
+                <div key={color} style={{ width: 14, height: 14, borderRadius: 14, background: color, marginRight: 9 }} />
+              ))}
+              <span style={{ marginLeft: 14 }}>{ui.og.file}</span>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", padding: "26px 26px 34px", fontFamily: "Mono", fontSize: 27, lineHeight: 1.7 }}>
+              {ui.og.code.map((line) => (
+                <div key={line} style={{ display: "flex", whiteSpace: "pre" }}>
+                  {highlight(line).map((token, i) => (
+                    <span key={i} style={{ color: tokenColor[token.kind] }}>
+                      {token.text}
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "56px 64px" }}>
           <div style={{ display: "flex", alignItems: "center", fontSize: 46 }}>
@@ -64,6 +94,10 @@ export default async function Image() {
         </div>
       </div>
     ),
-    { ...size, fonts: [{ name: "Fredoka", data: font, weight: 600, style: "normal" }] },
+    { ...size, fonts: [
+        { name: "Fredoka", data: font!, weight: 600, style: "normal" },
+        { name: "Mono", data: mono!, weight: 500, style: "normal" },
+      ],
+    },
   );
 }

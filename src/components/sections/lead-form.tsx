@@ -4,9 +4,7 @@ import { LoaderCircle, Send, TriangleAlert } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Controller, useForm, type Resolver } from "react-hook-form";
-import { RobotSvg } from "@/components/robot/robot-svg";
 import { buttonClass } from "@/components/ui/button";
-import { Confetti } from "@/components/ui/confetti";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
@@ -141,14 +139,11 @@ export function LeadForm({ defaultTrack }: { defaultTrack?: TrackId }) {
   if (result === "sent") {
     return (
       <div className="relative py-8 text-center">
-        <Confetti />
-        <div className="mx-auto w-48 rounded-full bg-yellow p-7">
-          <div className="motion-safe:animate-[rb-jump_800ms_ease-in-out_3]">
-            <div className="rb-act-wave">
-              <RobotSvg className="block w-full" />
-            </div>
-          </div>
-        </div>
+        <svg viewBox="0 0 120 120" aria-hidden="true" className="mx-auto w-40 overflow-visible">
+          <circle cx="60" cy="60" r="56" fill="#FFC233" />
+          <path className="sent-plane" d="M28 60L92 32 72 92 56 70 92 32M56 70L28 60" fill="#FFF7EC" stroke="#2D3250" strokeWidth="6" strokeLinejoin="round" />
+          <path className="sent-check" d="M34 62l18 19 34-40" pathLength="1" fill="none" stroke="#2D3250" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
         <h3
           ref={successRef}
           tabIndex={-1}

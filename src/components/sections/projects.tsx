@@ -1,6 +1,7 @@
 import { Section } from "@/components/ui/section";
 import { home } from "@/content/home";
-import { Clock, GradientToy, Jumper } from "./project-toys";
+import { BotChat } from "./bot-chat";
+import { Clock, GradientToy } from "./project-toys";
 
 const t = home.projects;
 
@@ -27,8 +28,8 @@ export function Projects() {
             <Caption title={t.clock.title} text={t.clock.text} />
           </div>
           <div className="flex flex-col lg:row-span-2">
-            <Jumper />
-            <Caption title={t.jumper.title} text={t.jumper.text} />
+            <BotChat />
+            <Caption title={t.bot.title} text={t.bot.text} />
           </div>
           <div>
             <GradientToy />

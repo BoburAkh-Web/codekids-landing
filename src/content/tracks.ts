@@ -3,7 +3,7 @@ export type TrackId = (typeof trackIds)[number];
 
 export interface Month {
   title: string;
-  /** Qisqa: shu oyda bola nima yasaydi */
+  /** Qisqa: shu oyda nima yasaladi */
   make: string;
   /** To‘liqroq izoh, yo‘nalish sahifasi uchun */
   detail: string;
@@ -106,23 +106,23 @@ export const tracks: Record<TrackId, Track> = {
     ages: [10, 13],
     short: "O‘z o‘yini, birinchi sayti va AI loyihasini yasaydi.",
     summary:
-      "O‘yin o‘ynashni yaxshi ko‘radigan bola o‘yin yasashga o‘tadi. Scratch’dan boshlab, sayt va AI loyihasigacha boradi.",
+      "Avval o‘yin yasaladi, keyin haqiqiy kod keladi. Scratch’dan boshlab, sayt va AI loyihasigacha boradi.",
     result: "o‘z o‘yini, sayti va AI loyihasi",
     months: [
       {
         title: "Kompyuter asoslari",
         make: "Kompyuterda ishonch bilan ishlaydi, fayllarini tartibga soladi.",
-        detail: "Klaviatura, fayl va papkalar bilan erkin ishlashga o‘rganadi. Typing darslari platformamizda o‘yin kabi o‘tadi.",
+        detail: "Klaviatura, fayl va papkalar bilan erkin ishlashga o‘rganadi. Typing darslari platformamizda mashq qilinadi.",
       },
       {
         title: "Scratch: animatsiya va birinchi o‘yin",
         make: "Qahramonini harakatga keltirib, birinchi o‘yinini yasaydi.",
-        detail: "Bloklarni ulab dastur tuzadi: qahramon yuradi, sakraydi, gapiradi. O‘yin qoidasini bolaning o‘zi o‘ylab topadi.",
+        detail: "Bloklarni ulab dastur tuzadi: qahramon yuradi, sakraydi, gapiradi. O‘yin qoidasini ham o‘zi o‘ylab topadi.",
       },
       {
         title: "Scratch’da katta o‘yin",
         make: "Bir necha bosqichli, ball hisoblaydigan o‘yin yasaydi.",
-        detail: "Katta ishni kichik bo‘laklarga ajratishni o‘rganadi. O‘yinni boshqalar o‘ynab ko‘radi, bola esa xatolarini tuzatadi.",
+        detail: "Katta ishni kichik bo‘laklarga ajratishni o‘rganadi. O‘yinni boshqalar o‘ynab ko‘radi, muallif esa xatolarini tuzatadi.",
       },
       {
         title: "HTML va CSS",
@@ -147,7 +147,7 @@ export const tracks: Record<TrackId, Track> = {
       {
         title: "Yakuniy loyiha",
         make: "O‘rganganlarini birlashtirib, o‘z loyihasini taqdim etadi.",
-        detail: "Mavzuni bolaning o‘zi tanlaydi. Oxirida loyihasini ko‘rsatib, qanday ishlashini tushuntirib beradi.",
+        detail: "Mavzuni o‘quvchining o‘zi tanlaydi. Oxirida loyihasini ko‘rsatib, qanday ishlashini tushuntirib beradi.",
       },
     ],
     page: {
@@ -156,10 +156,10 @@ export const tracks: Record<TrackId, Track> = {
         "Toshkentda bolalar uchun dasturlash kursi: Scratch o‘yinlar, HTML va CSS, AI loyihalari va Figma. 8 oylik dastur, Novza metro yaqinida. Sinov darsi bepul.",
       h1: "Junior: o‘yin o‘ynashdan o‘yin yasashga",
       intro:
-        "Bolangiz telefonda o‘yin o‘ynaydimi? Junior’da u o‘sha o‘yinlar ichida nima borligini ko‘radi va o‘zinikini yasaydi. Keyin sayt, keyin AI.",
+        "O‘yinlar ichida nima borligini bilish qiziqmi? Junior’da o‘quvchi avval o‘z o‘yinini, keyin birinchi saytini, so‘ng AI loyihasini yasaydi.",
       programTitle: "Sakkiz oylik dastur",
       resultTitle: "Sakkiz oyda uchta katta ish",
-      resultText: "Har birini bola boshidan oxirigacha o‘zi qiladi va sizga o‘zi ko‘rsatib beradi.",
+      resultText: "Har birini o‘quvchi boshidan oxirigacha o‘zi qiladi va qanday ishlashini tushuntirib beradi.",
       resultItems: [
         "Scratch’da yasalgan o‘z o‘yini",
         "HTML va CSS’da yozilgan birinchi sayti",
@@ -168,20 +168,20 @@ export const tracks: Record<TrackId, Track> = {
       ],
       nextTitle: "Junior’dan keyin",
       nextText:
-        "Navbatdagi bosqich Pro: haqiqiy web dasturlash, Telegram bot va AI mahsulot. Ustoz bolaning tayyorligini ko‘rib, qachon o‘tishni aytadi.",
+        "Navbatdagi bosqich Pro: haqiqiy web dasturlash, Telegram bot va AI mahsulot. Ustoz o‘quvchining tayyorligini ko‘rib, qachon o‘tishni aytadi.",
       faqTitle: "Junior haqida ota-onalar so‘raydi",
       faq: [
         {
           q: "Scratch o‘yinchoq emasmi?",
-          a: "Scratch’da kod o‘rniga bloklar bor, lekin fikrlash xuddi haqiqiy dasturlashdagidek. To‘rtinchi oyda bola HTML va CSS’da kodni o‘zi yozadi.",
+          a: "Scratch’da kod o‘rniga bloklar bor, lekin fikrlash xuddi haqiqiy dasturlashdagidek. To‘rtinchi oyda o‘quvchi HTML va CSS’da kodni o‘zi yozadi.",
         },
         {
-          q: "AI bolani dangasa qilib qo‘ymaydimi?",
-          a: "Junior’da bola AI’dan tayyor javob so‘rab o‘tirmaydi. U AI qanday ko‘rishi va eshitishini o‘rganadi, qayerda adashishini tekshiradi.",
+          q: "AI o‘quvchini dangasa qilib qo‘ymaydimi?",
+          a: "Junior’da o‘quvchi AI’dan tayyor javob so‘rab o‘tirmaydi. U AI qanday ko‘rishi va eshitishini o‘rganadi, qayerda adashishini tekshiradi.",
         },
         {
-          q: "Robototexnikani o‘qimagan bola kira oladimi?",
-          a: "Ha. Junior kompyuter asoslaridan boshlanadi, oldindan tayyorgarlik shart emas. Sinov darsida bolaning darajasini birga ko‘ramiz.",
+          q: "Robototexnikani o‘qimagan o‘quvchi kira oladimi?",
+          a: "Ha. Junior kompyuter asoslaridan boshlanadi, oldindan tayyorgarlik shart emas. Sinov darsida uning darajasini birga ko‘ramiz.",
         },
       ],
     },
@@ -191,83 +191,81 @@ export const tracks: Record<TrackId, Track> = {
     name: "Pro",
     ages: [14, 18],
     short: "Web dasturlash, Telegram bot va AI mahsulot.",
-    summary:
-      "O‘smir haqiqiy vositalar bilan ishlaydi: sayt yozadi, bot ishga tushiradi, AI mahsulot quradi. Oxirida ko‘rsatadigan portfoliosi bo‘ladi.",
+    summary: "Haqiqiy vositalar bilan ishlanadi: kod muharriri, GitHub, bot va AI. Oxirida ko‘rsatadigan portfolio bo‘ladi.",
     result: "portfolio, bot va AI mahsulot",
     months: [
       {
         title: "Birinchi sahifa",
-        make: "Birinchi web sahifasini yozib, brauzerda ochadi.",
-        detail: "Dasturchi ish joyini sozlaydi va kod qanday qilib sahifaga aylanishini ko‘radi. Birinchi natija shu oyning o‘zida chiqadi.",
+        make: "Brauzerda ochiladigan birinchi web sahifa.",
+        detail: "Ish joyingizni sozlaysiz va kod qanday qilib sahifaga aylanishini ko‘rasiz. Birinchi natija shu oyning o‘zida chiqadi.",
       },
       {
         title: "HTML va CSS",
-        make: "Bir necha bo‘limli to‘liq sayt yasaydi.",
-        detail: "Sahifa tuzilishi, ranglar, shriftlar va telefonga moslash. Tayyor dizaynni kodga o‘girishni mashq qiladi.",
+        make: "Telefonga ham mos, bir necha bo‘limli sayt.",
+        detail: "Sahifa tuzilishi, ranglar, shriftlar va moslashuvchan joylashuv. Tayyor dizaynni kodga o‘girishni mashq qilasiz.",
       },
       {
         title: "Zamonaviy sayt va GitHub",
-        make: "Saytini GitHub’ga joylab, portfoliosini boshlaydi.",
-        detail: "Kodni saqlash va o‘zgarishlarni kuzatishni o‘rganadi. Dasturchilar jamoada shu usulda ishlaydi.",
+        make: "GitHub’da turgan sayt va portfolio boshlanishi.",
+        detail: "Kodni saqlash va o‘zgarishlarni kuzatishni o‘rganasiz. Dasturchilar jamoada shu usulda ishlaydi.",
       },
       {
         title: "Dasturlash asoslari",
-        make: "Shart, takrorlash va funksiyalar bilan masala yechadi.",
-        detail: "Shoshilmasdan, mustahkam poydevor quriladi. Kodni yodlamaydi, har qatori nima qilishini tushuntirib beradi.",
+        make: "Shart, takrorlash va funksiyalar bilan yechilgan masalalar.",
+        detail: "Shoshilmasdan mustahkam poydevor qurasiz. Kodni yodlamaysiz, har qatori nima qilishini tushuntirib berasiz.",
       },
       {
         title: "Interaktiv sayt",
-        make: "Bosilganda javob beradigan jonli sayt yasaydi.",
+        make: "Bosilganda javob beradigan sayt.",
         detail: "Tugma, forma va hisob-kitoblar ishlay boshlaydi. Sayt rasmdan ilovaga aylanadi.",
       },
       {
         title: "Telegram bot",
-        make: "O‘z botini yozib, do‘stlariga yuboradi.",
-        detail: "Foydalanuvchi yozadi, bot javob beradi. O‘smir birinchi marta boshqalar ishlatadigan narsani yaratadi.",
+        make: "Boshqalar ishlata oladigan o‘z boti.",
+        detail: "Foydalanuvchi yozadi, botingiz javob beradi. Birinchi marta boshqalar ishlatadigan narsani yaratasiz.",
       },
       {
         title: "Prompt engineering",
-        make: "AI’ga aniq topshiriq berib, javobini tekshiradi.",
-        detail: "Yaxshi savol berish, natijani solishtirish va xatosini topish. AI yordamchi bo‘ladi, qarorni esa o‘smir qabul qiladi.",
+        make: "Aniq so‘rov va tekshirilgan AI javobi.",
+        detail: "Topshiriqni aniq berish, natijalarni solishtirish va xatosini topish. AI yordam beradi, qarorni siz qabul qilasiz.",
       },
       {
         title: "AI mahsulot",
-        make: "AI ishlatadigan o‘z mahsulotini quradi va taqdim etadi.",
-        detail: "G‘oyadan ishlaydigan mahsulotgacha bo‘lgan yo‘lni o‘zi bosib o‘tadi. Natija portfolioning eng kuchli ishi bo‘ladi.",
+        make: "AI ishlatadigan tayyor mahsulot va taqdimot.",
+        detail: "G‘oyadan ishlaydigan mahsulotgacha bo‘lgan yo‘lni o‘zingiz bosib o‘tasiz. Bu portfoliongizning eng kuchli ishi bo‘ladi.",
       },
     ],
     page: {
       title: "Pro: o‘smirlar uchun web dasturlash va AI kursi",
       description:
         "O‘smirlar uchun web dasturlash, GitHub, Telegram bot va AI mahsulot. Toshkent, Novza metro yaqinidagi CodeKids’da 8 oylik amaliy kurs. Bepul sinov darsi.",
-      h1: "Pro: ko‘rsatadigan ishi bor o‘smir",
-      intro:
-        "Bu yoshda «kompyuterga qiziqadi» deyish kam. Pro’da o‘smir sayt, Telegram bot va AI mahsulot yasaydi. Hammasi portfoliosida qoladi.",
+      h1: "Pro: gapirmaysiz, ko‘rsatasiz",
+      intro: "Sakkiz oyda sayt, o‘z Telegram botingiz va AI mahsulotingizni yasaysiz. Hammasi GitHub’da, portfoliongizda turadi.",
       programTitle: "Birinchi sahifadan AI mahsulotgacha",
-      resultTitle: "Sakkiz oydan keyin portfolio",
-      resultText: "So‘z bilan aytish o‘rniga havolani yuboradi. Ichida o‘zi yozgan, ishlaydigan loyihalar turadi.",
+      resultTitle: "Oxirida portfoliongiz bo‘ladi",
+      resultText: "«Dasturlashni bilaman» deyish o‘rniga havolani yuborasiz. Ichida o‘zingiz yozgan, ishlaydigan loyihalar turadi.",
       resultItems: [
         "GitHub’dagi portfolio va interaktiv sayt",
         "Ishlaydigan Telegram bot",
-        "AI ishlatadigan o‘z mahsuloti",
+        "AI ishlatadigan o‘z mahsulotingiz",
         "AI javobini tekshirib ishlash ko‘nikmasi",
       ],
       nextTitle: "Boshlash uchun nima kerak?",
       nextText:
-        "Oldindan kod yozgan bo‘lish shart emas, birinchi oy birinchi sahifadan boshlanadi. Avval o‘rgangan bo‘lsa, darajasini sinov darsida aniqlaymiz.",
+        "Oldindan kod yozgan bo‘lish shart emas, birinchi oy birinchi sahifadan boshlanadi. Avval o‘rgangan bo‘lsangiz, darajangizni sinov darsida aniqlaymiz.",
       faqTitle: "Pro haqida savollar",
       faq: [
         {
           q: "AI kodni o‘zi yozadi-ku, o‘rganish shartmi?",
-          a: "AI yozgan kodning to‘g‘ri yoki noto‘g‘riligini bilish uchun kodni tushunish kerak. Shuning uchun Pro’da avval dasturlash asoslari, keyin prompt engineering o‘tiladi.",
+          a: "AI yozgan kod to‘g‘ri yoki noto‘g‘riligini bilish uchun kodni tushunish kerak. Shuning uchun Pro’da avval dasturlash asoslari, keyin prompt engineering o‘tiladi.",
         },
         {
-          q: "14 yoshda boshlash kech emasmi?",
+          q: "14 yoki 17 yoshda boshlash kech emasmi?",
           a: "Yo‘q. Dastur noldan boshlanadi va sakkiz oyda AI mahsulotgacha boradi. Muhimi yosh emas, muntazam qatnashish: haftasiga 3 marta, 1 soatdan.",
         },
         {
-          q: "Kurs oxirida nima qoladi?",
-          a: "Portfolio, Telegram bot va AI mahsulot. Bularni o‘smir o‘zi yozgan bo‘ladi va qanday ishlashini tushuntirib bera oladi.",
+          q: "Kurs oxirida qo‘limda nima qoladi?",
+          a: "Portfolio, Telegram bot va AI mahsulot. Kodini o‘zingiz yozgan bo‘lasiz va qanday ishlashini tushuntirib bera olasiz.",
         },
       ],
     },
@@ -275,3 +273,33 @@ export const tracks: Record<TrackId, Track> = {
 };
 
 export const trackList: Track[] = trackIds.map((id) => tracks[id]);
+
+/** /robototexnika sahifasidagi 3D robot */
+export const robotStage = {
+  label: "Robotga salom bering",
+  commandsLabel: "Robotga buyruq bering",
+  commands: { wave: "Salom ber", jump: "Sakra", spin: "Aylan" },
+};
+
+/** /pro sahifasidagi kod muharriri */
+export const proEditor = {
+  label: "Kod namunalari",
+  result: "Natija",
+  tabs: [
+    {
+      file: "bot.js",
+      code: 'import { Telegraf } from "telegraf";\n\nconst { TOKEN } = process.env;\nconst bot = new Telegraf(TOKEN);\n\nbot.command("vazifa", (ctx) => {\n  ctx.reply("Bugun: portfolio");\n});\n\nbot.launch();',
+      output: ["/vazifa", "Bugun: portfolio"],
+    },
+    {
+      file: "index.html",
+      code: '<main>\n  <h1>Mening ishlarim</h1>\n  <a href="/bot">Telegram bot</a>\n  <a href="/ai">AI mahsulot</a>\n</main>',
+      output: ["Mening ishlarim", "Telegram bot", "AI mahsulot"],
+    },
+    {
+      file: "terminal",
+      code: '$ git add .\n$ git commit -m "Bot qo‘shildi"\n$ git push',
+      output: ["Kod GitHub’da saqlandi"],
+    },
+  ],
+};

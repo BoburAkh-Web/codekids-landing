@@ -5,11 +5,10 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { RobotSvg } from "@/components/robot/robot-svg";
 import { buttonClass } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogFullscreen, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Logo } from "@/components/ui/logo";
-import { trackIds } from "@/content/tracks";
+import { trackIds, trackList } from "@/content/tracks";
 import { ui } from "@/content/ui";
 
 const formPages = new Set(["/", ...trackIds.map((id) => `/${id}`)]);
@@ -105,7 +104,20 @@ export function SiteHeader({ nav }: { nav: { label: string; href: string }[] }) 
                 ))}
               </ul>
               <div>
-                <RobotSvg assemble className="mx-auto mb-6 h-[min(30svh,220px)]" />
+                <ul aria-label={ui.footer.tracks} className="mb-6 flex flex-wrap gap-2">
+                  {trackList.map((track) => (
+                    <li key={track.id}>
+                      <Link
+                        href={`/${track.id}`}
+                        prefetch={false}
+                        onClick={() => setOpen(false)}
+                        className="flex min-h-12 items-center rounded-full bg-navy/12 px-5 text-lg font-extrabold"
+                      >
+                        {track.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
                 <a href={formHref} onClick={() => setOpen(false)} className={buttonClass("navy", "w-full")}>
                   {ui.cta}
                 </a>

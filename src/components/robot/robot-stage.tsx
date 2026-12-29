@@ -2,42 +2,14 @@
 
 import { cn } from "cn";
 import dynamic from "next/dynamic";
-import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { home } from "@/content/home";
-import type { Gaze, RobotAction, RobotCommand } from "./robot-3d";
+import { useEffect, useRef, useState } from "react";
+import { Fallback } from "@/components/stage/fallback";
+import { useStage } from "@/components/stage/use-stage";
+import { robotStage as t } from "@/content/tracks";
+import type { RobotAction, RobotCommand } from "./robot-3d";
 import { RobotSvg } from "./robot-svg";
 
 const Robot3D = dynamic(() => import("./robot-3d"), { ssr: false });
-
-/** 3D yuklanmasa yoki xato bersa, SVG robot joyida qoladi. */
-class Fallback extends Component<{ onFail: () => void; children: ReactNode }, { failed: boolean }> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  componentDidCatch() {
-    this.props.onFail();
-  }
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
-}
-
-interface DeviceHints {
-  deviceMemory?: number;
-  connection?: { saveData?: boolean; effectiveType?: string };
-}
-
-function canRun3D(): boolean {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-  const nav: Navigator & DeviceHints = navigator;
-  if (nav.connection?.saveData || /2g|3g/.test(nav.connection?.effectiveType ?? "")) return false;
-  if ((nav.deviceMemory ?? 8) < 4 || (nav.hardwareConcurrency ?? 8) < 4) return false;
-  const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
-  if (!gl) return false;
-  gl.getExtension("WEBGL_lose_context")?.loseContext();
-  return true;
-}
 
 const svgAction: Record<RobotAction, string> = {
   wave: "rb-act-wave",
@@ -46,84 +18,13 @@ const svgAction: Record<RobotAction, string> = {
   hello: "rb-act-wave rb-act-jump",
 };
 
-const t = home.hero;
-
+/** /robototexnika sahifasidagi robot */
 export function RobotStage() {
   const stage = useRef<HTMLDivElement>(null);
-  const gaze = useRef<Gaze>({ x: 0, y: 0 });
-  const [mode, setMode] = useState<"svg" | "loading" | "3d">("svg");
-  const [active, setActive] = useState(true);
+  const { gaze, mode, active, toSvg, to3d } = useStage(stage);
   const [command, setCommand] = useState<RobotCommand | null>(null);
 
   const run = (type: RobotAction) => setCommand((c) => ({ type, id: (c?.id ?? 0) + 1 }));
-  const toSvg = useCallback(() => setMode("svg"), []);
-  const to3d = useCallback(() => setMode("3d"), []);
-
-  // 3D sahifa to‘liq ochilib, brauzer bo‘shagandan keyin yuklanadi.
-  useEffect(() => {
-    let timer = 0;
-    let idle = 0;
-    const touch = matchMedia("(pointer: coarse)").matches;
-    const start = () => {
-      timer = window.setTimeout(() => {
-        const go = () => {
-          if (canRun3D()) setMode("loading");
-        };
-        if ("requestIdleCallback" in window) idle = window.requestIdleCallback(go, { timeout: 2500 });
-        else go();
-      }, touch ? 300 : 900);
-    };
-    // Telefonda birinchi teginish yoki scroll’dan keyin: sahifa ochilayotganda protsessor band bo‘lmaydi.
-    const events = ["pointerdown", "scroll", "keydown"] as const;
-    const stopListening = () => events.forEach((name) => window.removeEventListener(name, onFirst));
-    const onFirst = () => {
-      stopListening();
-      start();
-    };
-    const onLoad = () => {
-      if (touch) events.forEach((name) => window.addEventListener(name, onFirst, { passive: true }));
-      else start();
-    };
-    if (document.readyState === "complete") onLoad();
-    else window.addEventListener("load", onLoad, { once: true });
-    return () => {
-      window.removeEventListener("load", onLoad);
-      stopListening();
-      window.clearTimeout(timer);
-      if (idle) window.cancelIdleCallback(idle);
-    };
-  }, []);
-
-  useEffect(() => {
-    const el = stage.current;
-    if (!el) return;
-    const look = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) return;
-      const x = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (innerWidth * 0.4)));
-      const y = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height * 0.35) / (innerHeight * 0.5)));
-      gaze.current = { x, y };
-      el.style.setProperty("--gx", x.toFixed(2));
-      el.style.setProperty("--gy", y.toFixed(2));
-    };
-    window.addEventListener("pointermove", look, { passive: true });
-    window.addEventListener("pointerdown", look, { passive: true });
-
-    let visible = true;
-    const update = () => setActive(visible && !document.hidden);
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry?.isIntersecting ?? false;
-      update();
-    });
-    io.observe(el);
-    document.addEventListener("visibilitychange", update);
-    return () => {
-      window.removeEventListener("pointermove", look);
-      window.removeEventListener("pointerdown", look);
-      document.removeEventListener("visibilitychange", update);
-      io.disconnect();
-    };
-  }, []);
 
   // SVG robot vaqti-vaqti bilan ko‘z qisadi.
   useEffect(() => {
@@ -164,7 +65,7 @@ export function RobotStage() {
         </div>
         <button
           type="button"
-          aria-label={t.robotLabel}
+          aria-label={t.label}
           onClick={() => run("hello")}
           className="absolute inset-[12%] rounded-full"
         />

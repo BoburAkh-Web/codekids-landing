@@ -6,7 +6,7 @@ export const privacy = {
   sections: [
     {
       title: "Nimani so‘raymiz",
-      text: "Formada ismingiz, telefon raqamingiz, bolaning yoshi, tanlagan yo‘nalishingiz va xohlasangiz izoh. Bolaning ismini so‘ramaymiz.",
+      text: "Formada ismingiz, telefon raqamingiz, o‘quvchining yoshi, tanlagan yo‘nalishingiz va xohlasangiz izoh. O‘quvchining ismini so‘ramaymiz.",
     },
     {
       title: "Nima uchun kerak",

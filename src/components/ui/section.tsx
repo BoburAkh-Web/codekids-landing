@@ -1,14 +1,15 @@
 import { cn } from "cn";
 import type { ReactNode } from "react";
 
-export type Tone = "navy" | "cream" | "yellow";
+export type Tone = "navy" | "cream" | "yellow" | "soft";
 
 const bg: Record<Tone, string> = {
   navy: "bg-navy text-cream",
   cream: "bg-cream text-navy [--key:var(--color-navy)]",
   yellow: "bg-yellow text-navy",
+  soft: "bg-yellow-soft text-navy [--key:var(--color-navy)]",
 };
-const fill: Record<Tone, string> = { navy: "text-navy", cream: "text-cream", yellow: "text-yellow" };
+const fill: Record<Tone, string> = { navy: "text-navy", cream: "text-cream", yellow: "text-yellow", soft: "text-yellow-soft" };
 
 const curves = {
   hill: "M0 120V84C260 10 620-8 900 34c240 36 400 62 540 34v52Z",

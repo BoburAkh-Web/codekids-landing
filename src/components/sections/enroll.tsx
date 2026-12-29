@@ -1,4 +1,3 @@
-import { RobotIcon } from "@/components/robot/robot-icon";
 import { Section } from "@/components/ui/section";
 import type { TrackId } from "@/content/tracks";
 import { ui } from "@/content/ui";
@@ -13,7 +12,17 @@ export function Enroll({ track }: { track?: TrackId }) {
             {ui.form.title}
           </h2>
           <p className="mt-4 max-w-md text-lg">{ui.form.text}</p>
-          <RobotIcon className="mt-8 hidden w-72 lg:block xl:w-80" />
+          <div className="mt-9 hidden max-w-md lg:block">
+            <h3 className="text-2xl">{ui.form.stepsTitle}</h3>
+            <ol className="relative mt-5 space-y-6 before:absolute before:top-6 before:bottom-6 before:left-[1.375rem] before:w-1 before:bg-navy">
+              {ui.form.steps.map((text, i) => (
+                <li key={text} className="relative flex items-center gap-4 text-lg font-extrabold">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-full bg-navy font-display text-xl text-cream">{i + 1}</span>
+                  {text}
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
         <div data-hide-sticky className="rounded-panel bg-cream p-5 sm:p-9">
           <LeadForm defaultTrack={track} />

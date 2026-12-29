@@ -2,63 +2,22 @@
 
 import { RoundedBox } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useEffect, useRef, type ReactNode, type RefObject } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 import { MathUtils, type Group } from "three";
+import { at, CAMERA, Part } from "@/components/stage/part";
+import type { Gaze } from "@/components/stage/use-stage";
 
 export type RobotAction = "wave" | "jump" | "spin" | "hello";
 export interface RobotCommand {
   type: RobotAction;
   id: number;
 }
-export interface Gaze {
-  x: number;
-  y: number;
-}
-
-type Vec3 = [number, number, number];
-
 const NAVY = "#353b65";
 const CREAM = "#fff7ec";
 const YELLOW = "#ffc233";
 
-/** SVG robot koordinatasini (100x100) 3D birlikka o‘giradi: ikkalasi ustma-ust tushadi. */
-const at = (x: number, y: number, z = 0): Vec3 => [(x - 50) / 20, (50 - y) / 20, z];
-
-const spring = (t: number) => (t <= 0 ? 0 : 1 - Math.exp(-6.5 * t) * Math.cos(9 * t));
-
-/** 3D kelganda robot bir zum bo‘laklarga ajralib, qayta yig‘iladi. */
-function burstAmount(time: number, order: number) {
-  const out = MathUtils.smoothstep(time, 0.35, 0.7);
-  return out * (1 - spring((time - 0.8 - order * 0.08) / 0.75));
-}
-
 function Mat({ color, metal = 0.1 }: { color: string; metal?: number }) {
   return <meshStandardMaterial color={color} roughness={0.42} metalness={metal} />;
-}
-
-interface PartProps {
-  home: Vec3;
-  burst: Vec3;
-  turn: Vec3;
-  order: number;
-  clock: RefObject<number>;
-  children: ReactNode;
-}
-
-function Part({ home, burst, turn, order, clock, children }: PartProps) {
-  const ref = useRef<Group>(null);
-  useFrame(() => {
-    const g = ref.current;
-    if (!g) return;
-    const b = burstAmount(clock.current, order);
-    g.position.set(home[0] + burst[0] * b, home[1] + burst[1] * b, home[2] + burst[2] * b);
-    g.rotation.set(turn[0] * b, turn[1] * b, turn[2] * b);
-  });
-  return (
-    <group ref={ref} position={home}>
-      {children}
-    </group>
-  );
 }
 
 function Arm({ dx, dy }: { dx: number; dy: number }) {
@@ -244,8 +203,7 @@ export default function Robot3D({ active, gaze, command, onReady, onLost }: Prop
       flat
       dpr={[1, 1.5]}
       frameloop={active ? "always" : "never"}
-      // 7.5 birlik balandlik ko‘rinadi: canvas robot qutisidan 1.5 barobar katta
-      camera={{ position: [0, 0, 16.24], fov: 26 }}
+      camera={CAMERA}
       gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
       style={{ pointerEvents: "none" }}
       aria-hidden="true"
